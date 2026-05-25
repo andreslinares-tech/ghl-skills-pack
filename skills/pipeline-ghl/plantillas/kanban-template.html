@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pipeline Comercial — {{nombre_cliente}}</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --bg-card: #1e293b;
+    --bg-card-hover: #334155;
+    --text: #e2e8f0;
+    --text-dim: #94a3b8;
+    --border: #334155;
+
+    --violeta: #7c3aed;
+    --violeta-soft: #a78bfa;
+    --amarillo: #f59e0b;
+    --celeste: #38bdf8;
+    --celeste-soft: #7dd3fc;
+    --verde: #16a34a;
+    --gris: #6b7280;
+    --azul: #3b82f6;
+
+    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.4);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    padding: 32px 24px;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  h1 {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  h1 small {
+    font-size: 14px;
+    color: var(--text-dim);
+    font-weight: 400;
+    margin-left: 12px;
+  }
+
+  .copy-btn {
+    background: var(--bg-card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .copy-btn:hover { background: var(--bg-card-hover); }
+  .copy-btn.copied { background: var(--verde); border-color: var(--verde); }
+
+  .zonas {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    padding-bottom: 16px;
+    scroll-behavior: smooth;
+  }
+
+  .zona {
+    flex-shrink: 0;
+    min-width: 320px;
+  }
+
+  .zona-header {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    border-radius: 6px;
+  }
+
+  .zona-bot .zona-header { background: rgba(124, 58, 237, 0.15); color: var(--violeta-soft); }
+  .zona-humano .zona-header { background: rgba(59, 130, 246, 0.15); color: var(--celeste-soft); }
+  .zona-cierre .zona-header { background: rgba(22, 163, 74, 0.15); color: #86efac; }
+
+  .cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.15s, border-color 0.15s;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: var(--violeta-soft);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .card-num {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-dim);
+    min-width: 32px;
+  }
+
+  .card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    flex: 1;
+  }
+
+  .card-responsable {
+    font-size: 11px;
+    color: var(--text-dim);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .banda {
+    padding: 8px 16px;
+    font-size: 12px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .banda-label {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 1px;
+    opacity: 0.8;
+  }
+
+  .banda-trigger { background: rgba(124, 58, 237, 0.2); color: var(--violeta-soft); }
+  .banda-sla { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+  .banda-fields { background: rgba(56, 189, 248, 0.15); color: var(--celeste-soft); }
+
+  .card-body {
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--text-dim);
+    border-top: 1px solid var(--border);
+  }
+
+  .legend {
+    display: flex;
+    gap: 16px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-dim);
+    flex-wrap: wrap;
+  }
+
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .legend-dot.violeta { background: var(--violeta); }
+  .legend-dot.azul { background: var(--azul); }
+  .legend-dot.amarillo { background: var(--amarillo); }
+  .legend-dot.verde { background: var(--verde); }
+  .legend-dot.gris { background: var(--gris); }
+
+  ::-webkit-scrollbar { height: 8px; width: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #475569; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>
+    Pipeline Comercial
+    <small>{{nombre_cliente}} · {{n_etapas}} etapas · {{n_canales}} canales</small>
+  </h1>
+  <button class="copy-btn" onclick="copiarPipeline()">📋 Copiar estructura</button>
+</header>
+
+<div class="zonas">
+
+  <!-- ZONA 1 - BOT -->
+  <div class="zona zona-bot">
+    <div class="zona-header">🤖 Zona 1 — Filtrado por bot</div>
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-num">01</div>
+          <div class="card-title">{{etapa_1_nombre}}</div>
+          <div class="card-responsable">Bot</div>
+        </div>
+        <div class="banda banda-trigger">
+          <span class="banda-label">Trigger</span> {{etapa_1_trigger}}
+        </div>
+        <div class="banda banda-sla">
+          <span class="banda-label">SLA</span> {{etapa_1_sla}}
+        </div>
+        <div class="banda banda-fields">
+          <span class="banda-label">Fields</span> {{etapa_1_cfs}}
+        </div>
+        <div class="card-body">
+          {{etapa_1_descripcion}}
+        </div>
+      </div>
+
+      <!-- Repetir card por cada etapa de la zona bot -->
+
+    </div>
+  </div>
+
+  <!-- ZONA 2 - HUMANO -->
+  <div class="zona zona-humano">
+    <div class="zona-header">👤 Zona 2 — Gestión humana</div>
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-num">04</div>
+          <div class="card-title">{{etapa_4_nombre}}</div>
+          <div class="card-responsable">{{responsable}}</div>
+        </div>
+        <div class="banda banda-trigger">
+          <span class="banda-label">Trigger</span> {{etapa_4_trigger}}
+        </div>
+        <div class="banda banda-sla">
+          <span class="banda-label">SLA</span> {{etapa_4_sla}}
+        </div>
+        <div class="banda banda-fields">
+          <span class="banda-label">Fields</span> {{etapa_4_cfs}}
+        </div>
+        <div class="card-body">
+          {{etapa_4_descripcion}}
+        </div>
+      </div>
+
+      <!-- Repetir card por cada etapa de la zona humana -->
+
+    </div>
+  </div>
+
+  <!-- ZONA 3 - CIERRE -->
+  <div class="zona zona-cierre">
+    <div class="zona-header">🏁 Zona 3 — Cierre</div>
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-num">08</div>
+          <div class="card-title">Ganado</div>
+          <div class="card-responsable">Auto GHL</div>
+        </div>
+        <div class="card-body">
+          Etapa creada automáticamente por GHL. Salida exitosa del pipeline.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-num">09</div>
+          <div class="card-title">Perdido</div>
+          <div class="card-responsable">Auto GHL</div>
+        </div>
+        <div class="card-body">
+          Etapa creada automáticamente por GHL. Salida no exitosa del pipeline.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="legend">
+  <div class="legend-item"><span class="legend-dot violeta"></span> Bot (automático)</div>
+  <div class="legend-item"><span class="legend-dot azul"></span> Humano (gestión)</div>
+  <div class="legend-item"><span class="legend-dot amarillo"></span> Seguimiento</div>
+  <div class="legend-item"><span class="legend-dot verde"></span> Ganado</div>
+  <div class="legend-item"><span class="legend-dot gris"></span> Perdido / Descartado</div>
+</div>
+
+<script>
+  function copiarPipeline() {
+    const btn = document.querySelector('.copy-btn');
+    const cards = document.querySelectorAll('.card');
+    let texto = 'PIPELINE COMERCIAL — {{nombre_cliente}}\n\n';
+
+    cards.forEach(card => {
+      const num = card.querySelector('.card-num')?.textContent || '';
+      const title = card.querySelector('.card-title')?.textContent || '';
+      const resp = card.querySelector('.card-responsable')?.textContent || '';
+      const trigger = card.querySelector('.banda-trigger')?.textContent.replace('Trigger', '').trim() || '';
+      const sla = card.querySelector('.banda-sla')?.textContent.replace('SLA', '').trim() || '';
+      const fields = card.querySelector('.banda-fields')?.textContent.replace('Fields', '').trim() || '';
+      const desc = card.querySelector('.card-body')?.textContent.trim() || '';
+
+      texto += `${num} | ${title} (${resp})\n`;
+      if (trigger) texto += `   Trigger: ${trigger}\n`;
+      if (sla) texto += `   SLA: ${sla}\n`;
+      if (fields) texto += `   Fields: ${fields}\n`;
+      if (desc) texto += `   ${desc}\n`;
+      texto += '\n';
+    });
+
+    navigator.clipboard.writeText(texto).then(() => {
+      btn.textContent = '✓ Copiado';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = '📋 Copiar estructura';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+</script>
+
+</body>
+</html>

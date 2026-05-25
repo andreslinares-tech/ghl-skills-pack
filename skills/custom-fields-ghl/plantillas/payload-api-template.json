@@ -1,0 +1,58 @@
+{
+  "_comment": "Template para crear Custom Field via API V2 GHL. Cross-ref guias-tecnicas/03 + 05.",
+  "_endpoint": "POST https://services.leadconnectorhq.com/locations/{locationId}/customFields",
+  "_headers": {
+    "Authorization": "Bearer {GHL_PIT_TOKEN}",
+    "Version": "2023-02-21",
+    "Content-Type": "application/json"
+  },
+
+  "name": "Tipo de Tratamiento",
+  "dataType": "TEXT",
+  "placeholder": "Ej: odontología general",
+  "position": 0,
+  "model": "contact",
+  "textBoxListOptions": [],
+
+  "_alternativas_dataType": [
+    "TEXT",
+    "LARGE_TEXT",
+    "NUMBER",
+    "PHONE",
+    "EMAIL",
+    "DATE",
+    "MONETARY",
+    "DROPDOWN_SINGLE",
+    "DROPDOWN_MULTIPLE",
+    "RADIO",
+    "CHECKBOX",
+    "TEXTBOX_LIST",
+    "FILE_UPLOAD",
+    "SIGNATURE"
+  ],
+
+  "_alternativas_model": [
+    "contact",
+    "opportunity"
+  ],
+
+  "_naming_convention": "fieldKey patrón <model>.<snake_case>. Ej: contact.tipo_tratamiento, opportunity.presupuesto_estimado",
+
+  "_unique_fields_warning": "Para campos únicos (max 10 por objeto): agregar isUnique: true. ⚠️ IRREVERSIBLE — convertir único→no-único no se puede.",
+
+  "_response_201_ejemplo": {
+    "customField": {
+      "id": "3sv6UEo51C9Bmpo1cKTq",
+      "name": "Tipo de Tratamiento",
+      "fieldKey": "contact.tipo_tratamiento",
+      "dataType": "TEXT",
+      "placeholder": "Ej: odontología general",
+      "locationId": "ve9EPM428h8vShlRW1KT",
+      "model": "contact"
+    }
+  },
+
+  "_quirk_carpetas": "Crear primero la carpeta a mano en GHL UI (Configuración → Custom Fields → Nueva carpeta). Después crear los campos via API — el sistema los pone en la carpeta detectada. Si se hace en una sola operación, a veces falla.",
+
+  "_rate_limit_warning": "Burst: 100 req/10s. Daily: 200,000 req/24h. Para crear 50+ CFs, agrupar de a 10 con backoff 2s entre batches."
+}

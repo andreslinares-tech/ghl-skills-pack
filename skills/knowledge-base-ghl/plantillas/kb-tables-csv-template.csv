@@ -1,0 +1,5 @@
+id,nombre,categoria,precio,duracion_min,descripcion,info_adicional,disponible
+EJ001,Limpieza dental,general,15000,30,Limpieza profesional con ultrasonido,Sin necesidad de turno previo,si
+EJ002,Blanqueamiento,estetica,80000,60,Blanqueamiento dental con luz LED,Requiere consulta previa,si
+EJ003,Ortodoncia metálica,ortodoncia,250000,120,Tratamiento completo brackets metálicos,Cuotas disponibles,si
+EJ004,Implante dental,implantologia,180000,90,Implante de titanio + corona,Requiere radiografía previa,si
